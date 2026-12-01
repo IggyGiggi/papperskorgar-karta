@@ -111,7 +111,7 @@ data.features.forEach(f => {
   const [lon,lat] = f.geometry.coordinates;
   const icon=L.divIcon({className:'',html:'<div class="dot"></div>',iconSize:[17,17],iconAnchor:[8,8]});
 
-  const m=L.marker([lat,lon],{icon,title:`${p.typ} ${p.gid}`})
+  const m = L.marker([lat, lon], { icon: icon, title: `${p.typ} ${p.gid}` })
     .bindPopup(popup(p));
 
   m.feature=f;
