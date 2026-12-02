@@ -89,7 +89,7 @@ const priority = p.prioritet || 'Ej angiven';
   <option>Saknas</option>
 </select>
 <br><br>
-<button onclick="alert(document.getElementById('statusSelect').value)">💾 Spara status</button>
+<button onclick="localStorage.setItem('status_test',document.getElementById('statusSelect').value);alert('Status sparad');">💾 Spara status</button>
 
     <div class="popup-actions">
       <a href="${google}" target="_blank">Navigera</a>
