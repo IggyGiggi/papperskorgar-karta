@@ -78,15 +78,14 @@ const priority = p.prioritet || 'Ej angiven';
     </div>
 
 <select id="statusSelect">
-<br><br>
-  <option>Ej tömd</option>
-  <option>Sönder</option>
-  <option>Lås sönder</option>
-  <option>Klotter</option>
-  <option>Affischerad</option>
-  <option>Klistermärke</option>
-  <option>Smutsig</option>
-  <option>Saknas</option>
+<option ${status==='Ej tömd'?'selected':''}>Ej tömd</option>
+<option ${status==='Sönder'?'selected':''}>Sönder</option>
+<option ${status==='Lås sönder'?'selected':''}>Lås sönder</option>
+<option ${status==='Klotter'?'selected':''}>Klotter</option>
+<option ${status==='Affischerad'?'selected':''}>Affischerad</option>
+<option ${status==='Klistermärke'?'selected':''}>Klistermärke</option>
+<option ${status==='Smutsig'?'selected':''}>Smutsig</option>
+<option ${status==='Saknas'?'selected':''}>Saknas</option>
 </select>
 <br><br>
 <button onclick="localStorage.setItem('status_' + p.gid, document.getElementById('statusSelect').value);alert('Status sparad');">💾 Spara status</button>
