@@ -72,7 +72,7 @@ const priority = p.prioritet || 'Ej angiven';
     <div class="popup-grid">
       <b>Status</b><span>${esc(status)}</span>
       <b>Prioritet</b><span>${esc(priority)}</span>
-      <b>gid</b><span>${esc(p.gid)}</span>
+     <b>gid</b><span id="gid">${esc(p.gid)}</span>
       <b>Latitud</b><span>${p.lat}</span>
       <b>Longitud</b><span>${p.lon}</span>
     </div>
@@ -88,8 +88,7 @@ const priority = p.prioritet || 'Ej angiven';
 <option ${status==='Saknas'?'selected':''}>Saknas</option>
 </select>
 <br><br>
-<button onclick="localStorage.setItem('status_' + p.gid, document.getElementById('statusSelect').value);alert('Status sparad');">💾 Spara status</button>
-
+<button onclick="localStorage.setItem('status_' + document.getElementById('gid').textContent, document.getElementById('statusSelect').value);alert('Status sparad');">💾 Spara status</button>
     <div class="popup-actions">
       <a href="${google}" target="_blank">Navigera</a>
       <a href="${osm}" target="_blank">Öppna karta</a>
