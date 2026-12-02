@@ -61,9 +61,12 @@ function esc(s){return String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&l
 function popup(p){
   const osm=`https://www.openstreetmap.org/?mlat=${p.lat}&mlon=${p.lon}#map=19/${p.lat}/${p.lon}`;
   const google=`https://www.google.com/maps/dir/?api=1&destination=${p.lat},${p.lon}`;
-  const status=p.status||'Ej angiven';
-  const priority=p.prioritet||'Ej angiven';
+const status =
+  localStorage.getItem('status_' + p.gid) ||
+  p.status ||
+  'Ej angiven';
 
+const priority = p.prioritet || 'Ej angiven';
   return `
     <div class="popup-title">${esc(p.typ || 'Papperskorg')}</div>
     <div class="popup-grid">
